@@ -416,7 +416,9 @@ PROGRAM_SECTIONS.pilot = createProgramSection("pilot", {
 
 const PILOT_FUEL_SECTION = (() => {
   let loadedOnce = false;
+  let rows = [];
 
+  const searchInput = document.getElementById("pilotFuelSearchInput");
   const plateInput = document.getElementById("pilotFuelPlateInput");
   const dateInput = document.getElementById("pilotFuelDateInput");
   const addBtn = document.getElementById("pilotFuelAddBtn");
@@ -435,7 +437,8 @@ const PILOT_FUEL_SECTION = (() => {
         return;
       }
       renderSummary(data.summary);
-      renderTable(data.schedule || []);
+      rows = data.schedule || [];
+      renderTable(rows);
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Network error loading Pilot Fuel devices.</td></tr>`;
       console.error(err);
@@ -513,7 +516,17 @@ const PILOT_FUEL_SECTION = (() => {
     }
   }
 
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    let filtered = rows;
+    if (q) {
+      filtered = filtered.filter(r => (r.plate || "").toLowerCase().includes(q));
+    }
+    renderTable(filtered);
+  }
+
   addBtn.addEventListener("click", addDevice);
+  searchInput.addEventListener("input", debounce(applyFilters, 200));
   dateInput.addEventListener("keypress", (e) => { if (e.key === "Enter") addDevice(); });
   plateInput.addEventListener("keypress", (e) => { if (e.key === "Enter") addDevice(); });
 

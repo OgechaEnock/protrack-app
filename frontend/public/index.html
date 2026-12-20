@@ -201,6 +201,7 @@
       <div id="pilotFuelSubtab" class="subtab-panel hidden">
         <p class="section-intro">Devices on the <strong>Pilot Fuel</strong> program — manually managed with a fixed <strong>70MB</strong> recharge every <strong>2 months</strong>.</p>
         <div class="card-history-toolbar">
+          <input id="pilotFuelSearchInput" type="text" placeholder="Search by plate..." />
           <input id="pilotFuelPlateInput" type="text" placeholder="Plate number (e.g. KDR652Z)" />
           <input id="pilotFuelDateInput" type="date" />
           <button id="pilotFuelAddBtn" class="upload-btn">➕ Add device</button>
@@ -239,6 +240,10 @@
           <input id="airtimeAddAmount" type="number" min="1" placeholder="Amount KES" value="10" />
           <button id="airtimeAddLineBtn" class="upload-btn">➕ Add line</button>
           <span id="airtimeAddStatus" class="muted"></span>
+          <label id="airtimeShowFullLabel" style="margin-left:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:13px;">
+            <input id="airtimeShowFull" type="checkbox" />
+            Show full numbers
+          </label>
         </div>
 
         <div class="table-wrap">
